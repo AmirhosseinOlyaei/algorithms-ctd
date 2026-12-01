@@ -24,9 +24,12 @@ Example output:
 
 // BRAINSTORM
 // clarifying questions
-// - Is the matrix always square? Yes, the input is n x n.
+// - Is the matrix always square? Yes, the input is always n x n, never rectangular.
+// - Can the matrix be empty, null, or undefined? No, the minimum size is 1 x 1.
+// - What values can the matrix contain? Integers or floating-point numbers: positive, negative, zero, or decimal.
+// - Does the value type affect the algorithm? No, values are only moved, not changed.
+// - Does odd or even side length matter? No, the same rotation logic works for both.
 // - Should the original matrix be mutated? Yes, rotation happens in-place.
-// - Can values be any type? Yes, values are only moved, not changed.
 //
 // examples
 // - 3 x 3 matrix with integers and decimals, shown above.
@@ -38,19 +41,15 @@ Example output:
 // - Reversing each row after transposing completes the clockwise rotation.
 //
 // edge cases
-// - Empty matrix
-// - 1 x 1 matrix
-// - Even-sized matrix
-// - Odd-sized matrix
-// - Negative numbers, decimals, strings, or other values
+// - 1 x 1 matrix: return it unchanged
+// - Odd side length, such as 3 x 3
+// - Even side length, such as 2 x 2 or 4 x 4
+// - Positive numbers, negative numbers, zero, integers, and decimals
 
 // PLAN
 // pseudocode - don't skip this
 /*
 function rotateSquareMatrix(matrix):
-  if matrix is empty:
-    return matrix
-
   n = matrix.length
 
   for row from 0 to n - 1:
@@ -123,8 +122,30 @@ assert.deepEqual(rotateSquareMatrix(fourByFour), [
   [16, 12, 8, 4],
 ]);
 
-const empty = [];
-assert.deepEqual(rotateSquareMatrix(empty), []);
+const tenByTen = [
+  [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+  [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9],
+  [2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9],
+  [3, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9],
+  [4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9],
+  [5, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9],
+  [6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9],
+  [7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9],
+  [8, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9],
+  [9, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9],
+];
+assert.deepEqual(rotateSquareMatrix(tenByTen), [
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+  [9.1, 8.1, 7.1, 6.1, 5.1, 4.1, 3.1, 2.1, 1.1, 0.1],
+  [9.2, 8.2, 7.2, 6.2, 5.2, 4.2, 3.2, 2.2, 1.2, 0.2],
+  [9.3, 8.3, 7.3, 6.3, 5.3, 4.3, 3.3, 2.3, 1.3, 0.3],
+  [9.4, 8.4, 7.4, 6.4, 5.4, 4.4, 3.4, 2.4, 1.4, 0.4],
+  [9.5, 8.5, 7.5, 6.5, 5.5, 4.5, 3.5, 2.5, 1.5, 0.5],
+  [9.6, 8.6, 7.6, 6.6, 5.6, 4.6, 3.6, 2.6, 1.6, 0.6],
+  [9.7, 8.7, 7.7, 6.7, 5.7, 4.7, 3.7, 2.7, 1.7, 0.7],
+  [9.8, 8.8, 7.8, 6.8, 5.8, 4.8, 3.8, 2.8, 1.8, 0.8],
+  [9.9, 8.9, 7.9, 6.9, 5.9, 4.9, 3.9, 2.9, 1.9, 0.9],
+]);
 
 console.log("All rotateSquareMatrix tests passed.");
 

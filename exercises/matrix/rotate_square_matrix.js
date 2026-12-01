@@ -62,9 +62,18 @@ function rotateSquareMatrix(matrix):
   return matrix
 */
 
+/*
+Kira here, If you are done early and you want a challenge, then change the constraints to:
+ - the input might be null. Handle that case.
+ - the input might be an empty array.
+ - the input might be a n x m matrix (where n != m) which is invalid. The function should detect this and return null if it finds it
+
+*/
+
 // CODE
 const assert = require("node:assert/strict");
 
+// Kira here. Great job!
 function rotateSquareMatrix(matrix) {
   const n = matrix.length;
 
@@ -151,3 +160,4 @@ console.log("All rotateSquareMatrix tests passed.");
 
 // Time Complexity: O(n^2), because every element is visited once during the transpose and rows are reversed once.
 // Space Complexity: O(1), because the rotation is performed in-place using only one temporary variable.
+// Kira here. That's correct. Good work!

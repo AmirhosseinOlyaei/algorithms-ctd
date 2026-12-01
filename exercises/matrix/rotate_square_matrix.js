@@ -20,12 +20,13 @@ Example output:
 ]
 */
 
-// The same matrix object, rotated 90 degrees clockwise in-place.
+// The same matrix object, rotated 90 degrees clockwise in-place, or null for invalid input.
 
 // BRAINSTORM
 // clarifying questions
-// - Is the matrix always square? Yes, the input is always n x n, never rectangular.
-// - Can the matrix be empty, null, or undefined? No, the minimum size is 1 x 1.
+// - Is the matrix always square? No, invalid rectangular or ragged matrices must be detected.
+// - What happens for invalid input? Return null.
+// - Can the matrix be empty, null, or undefined? Yes, return null.
 // - What values can the matrix contain? Integers or floating-point numbers: positive, negative, zero, or decimal.
 // - Does the value type affect the algorithm? No, values are only moved, not changed.
 // - Does odd or even side length matter? No, the same rotation logic works for both.
@@ -41,6 +42,10 @@ Example output:
 // - Reversing each row after transposing completes the clockwise rotation.
 //
 // edge cases
+// - Null, undefined, or non-array input: return null
+// - Empty array: return null
+// - Rectangular matrix, such as 2 x 3 or 3 x 2: return null
+// - Ragged matrix with rows of different lengths: return null
 // - 1 x 1 matrix: return it unchanged
 // - Odd side length, such as 3 x 3
 // - Even side length, such as 2 x 2 or 4 x 4
@@ -50,7 +55,14 @@ Example output:
 // pseudocode - don't skip this
 /*
 function rotateSquareMatrix(matrix):
+  if matrix is not an array or matrix is empty:
+    return null
+
   n = matrix.length
+
+  for each row in matrix:
+    if row is not an array or row.length is not n:
+      return null
 
   for row from 0 to n - 1:
     for col from row + 1 to n - 1:
@@ -75,7 +87,17 @@ const assert = require("node:assert/strict");
 
 // Kira here. Great job!
 function rotateSquareMatrix(matrix) {
+  if (!Array.isArray(matrix) || matrix.length === 0) {
+    return null;
+  }
+
   const n = matrix.length;
+
+  for (const row of matrix) {
+    if (!Array.isArray(row) || row.length !== n) {
+      return null;
+    }
+  }
 
   for (let row = 0; row < n; row++) {
     for (let col = row + 1; col < n; col++) {
@@ -93,6 +115,26 @@ function rotateSquareMatrix(matrix) {
 }
 
 // Test cases
+assert.equal(rotateSquareMatrix(null), null);
+assert.equal(rotateSquareMatrix(undefined), null);
+assert.equal(rotateSquareMatrix([]), null);
+assert.equal(
+  rotateSquareMatrix([
+    [1, 2, 3],
+    [4, 5, 6],
+  ]),
+  null,
+);
+assert.equal(
+  rotateSquareMatrix([
+    [1, 2],
+    [3, 4],
+    [5, 6],
+  ]),
+  null,
+);
+assert.equal(rotateSquareMatrix([[1, 2], [3]]), null);
+
 const example = [
   [2, 45, 6.2],
   [44, -7, 9],
